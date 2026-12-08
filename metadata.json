@@ -1,0 +1,8 @@
+{
+  "name": "ClaviÉcole — Atelier de Dactylographie",
+  "description": "Suite éducative de 5 jeux interactifs pour apprendre le clavier AZERTY du CE1 à la 6ème avec clavier guidé évolutif et rapports de performance détaillés.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #070614;
+    color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: 0.015em;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1980s Synthwave subtle backdrop grid */
+.retro-grid-bg {
+  background-color: #070614;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 42, 133, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 40% at 85% 100%, rgba(0, 240, 255, 0.12), transparent 60%),
+    linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.neon-card {
+  background-color: rgba(16, 14, 36, 0.92);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  box-shadow: 0 0 24px rgba(10, 5, 32, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.neon-text-cyan {
+  color: #00f0ff;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+}
+
+.neon-text-pink {
+  color: #ff2a85;
+  text-shadow: 0 0 12px rgba(255, 42, 133, 0.55);
+}
+
+.neon-text-emerald {
+  color: #00ff9d;
+  text-shadow: 0 0 10px rgba(0, 255, 157, 0.45);
+}
+
+/* Tactile 80s neon AZERTY keycap transitions */
+.keycap {
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    color 120ms ease;
+}
+
+.keycap-target {
+  animation: keycapNeonPulse 1.3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes keycapNeonPulse {
+  0%,
+  100% {
+    box-shadow: 0 3px 0 #b45309, 0 0 16px rgba(255, 184, 0, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 3px 0 #b45309, 0 0 26px rgba(255, 184, 0, 1), inset 0 0 12px rgba(255, 255, 255, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keycap-target {
+    animation: none;
+  }
+}
